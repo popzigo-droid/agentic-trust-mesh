@@ -1,0 +1,31 @@
+{
+  "name": "AgenticTrustMesh",
+  "description": "Front coordinator for an open-web trust mesh combining WWAW MVP 0.3 discovery, A2A v1.0 AgentCards, MCP tool manifests, Ed25519 AgentFacts, prompt-injection/SSRF firewalling, and x402 handshakes.",
+  "version": "1.0.0",
+  "provider": {
+    "organization": "AgenticTrustMesh Open Source",
+    "url": "https://agentic-trust-mesh.pages.dev"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://agentic-trust-mesh.pages.dev/a2a/orchestrator",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "coordinate-trust-audit",
+      "name": "Coordinated Trust Audit",
+      "description": "Discovers ComplianceAgent and VerifierAgent, enforces Ed25519 verification, settles sandbox x402 challenges, and returns a countersigned attestation.",
+      "tags": ["orchestrator", "discovery", "trust", "ed25519", "x402", "wwaw"],
+      "examples": ["Run a verified 3-agent compliance audit on this open agentic website."]
+    }
+  ]
+}
