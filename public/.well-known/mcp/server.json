@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "2025-06-18",
+  "name": "agentic-trust-mesh-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP discovery manifest for verifiable multi-agent compliance, provenance verification, and firewall inspection.",
+  "transport": {
+    "type": "streamable-http",
+    "url": "https://agentic-trust-mesh.pages.dev/mcp/orchestrator"
+  },
+  "authentication": {
+    "type": "ed25519-capability-signature",
+    "keyId": "ephemeral-runtime-key"
+  },
+  "capabilities": {
+    "tools": { "listChanged": false },
+    "resources": { "subscribe": false }
+  },
+  "tools": [
+    {
+      "name": "coordinate_trust_audit",
+      "description": "Run end-to-end 3-agent discovery, x402 handshake, and Ed25519 attestation.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "siteName": { "type": "string" },
+          "wwawManifest": { "type": "object" }
+        }
+      }
+    },
+    {
+      "name": "inspect_firewall_payload",
+      "description": "Scan an inter-agent payload for prompt injection and validate outbound URLs against SSRF.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "payload": { "type": "string" },
+          "url": { "type": "string" }
+        }
+      }
+    }
+  ]
+}
