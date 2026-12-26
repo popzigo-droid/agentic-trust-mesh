@@ -1,0 +1,40 @@
+{
+  "profile": "wwaw-mvp-0.3",
+  "name": "AgenticTrustMesh",
+  "description": "Decentralized Open Agentic Web trust layer providing Ed25519 signed AgentFacts discovery, A2A v1.0 & MCP cards, capability firewalling, and x402 handshake verification.",
+  "version": "1.0.0",
+  "networks": [
+    {
+      "name": "agentic_trust_mesh",
+      "front_agent": "orchestrator-agent",
+      "network_json": "./networks/trust-mesh.network.json",
+      "description": "Three-agent verifiable compliance, cryptographic attestation, and firewall mesh."
+    }
+  ],
+  "discovery": {
+    "a2a_agent_card": "./.well-known/agent-card.json",
+    "mcp_server_card": "./.well-known/mcp/server.json",
+    "nanda_agent_facts": "./.well-known/agent-facts.json"
+  },
+  "peer_policy": {
+    "mode": "allowlist",
+    "require_ed25519_signature": true,
+    "require_replay_nonce": true,
+    "block_prompt_injection": true,
+    "block_ssrf": true
+  },
+  "allowed_peers": [
+    "https://agentic-trust-mesh.pages.dev"
+  ],
+  "llm_router": {
+    "mode": "byok_optional",
+    "deterministic_fallback": true,
+    "compatible_gateways": [
+      {
+        "name": "Mozilla Otari (Optional BYOK)",
+        "type": "openai-compatible",
+        "key_storage": "browser-memory-only"
+      }
+    ]
+  }
+}

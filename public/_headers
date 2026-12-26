@@ -1,0 +1,8 @@
+/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Access-Control-Allow-Headers: Content-Type, PAYMENT-SIGNATURE, X-Agent-Id
+  Access-Control-Expose-Headers: PAYMENT-REQUIRED, PAYMENT-RESPONSE
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https:; img-src 'self' data:
