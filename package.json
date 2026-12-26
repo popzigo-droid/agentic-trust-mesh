@@ -1,0 +1,27 @@
+{
+  "name": "agentic-trust-mesh",
+  "version": "1.0.0",
+  "description": "Decentralized Open Agentic Web trust layer: WWAW MVP 0.3 manifest + A2A v1.0 AgentCard + MCP server discovery + NANDA-style Ed25519 signed AgentFacts + capability firewall + x402 payment handshake.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "demo": "node src/demo.js",
+    "test": "node --test tests/trust-mesh.test.js"
+  },
+  "keywords": [
+    "open-agentic-web",
+    "wwaw",
+    "a2a",
+    "mcp",
+    "nanda",
+    "ed25519",
+    "x402",
+    "agent-discovery",
+    "prompt-injection-firewall",
+    "zero-dependency"
+  ]
+}
